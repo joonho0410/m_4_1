@@ -1,0 +1,11 @@
+# agent-admin crontab
+# cron 은 /etc/profile.d 를 읽지 않으므로 실행 환경을 여기서 고정한다.
+# (crontab 의 변수 정의는 $VAR 확장이 되지 않아 전체 경로로 적는다.)
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+AGENT_HOME=/home/agent-admin/agent-app
+AGENT_PORT=15034
+AGENT_LOG_DIR=/var/log/agent-app
+
+# 매분 시스템 상태 수집. 결과/오류는 monitor.sh 가 monitor.log 에 직접 기록한다.
+* * * * * /home/agent-admin/agent-app/bin/monitor.sh > /dev/null 2>&1
